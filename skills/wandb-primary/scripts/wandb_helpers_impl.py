@@ -678,12 +678,13 @@ def diagnose_run(
         }
 
     loss = df[train_key].dropna()
+    min_step = rows[loss.idxmin()].get("_step") if not loss.empty else None
 
     diagnostics: dict[str, Any] = {
         "total_steps": len(loss),
         "final_value": float(loss.iloc[-1]) if len(loss) else None,
         "min_value": float(loss.min()) if len(loss) else None,
-        "min_value_step": int(loss.idxmin()) if len(loss) else None,
+        "min_value_step": int(min_step) if pd.notna(min_step) else None,
         "has_nan": bool(df[train_key].isna().any()),
         "final_10pct_mean": float(loss.tail(max(1, len(loss) // 10)).mean())
         if len(loss)
