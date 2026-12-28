@@ -1,5 +1,7 @@
 # Contributing to wandb skills
 
+The following steps apply only to authorized repository collaborators. For bug reports or feature requests, use [GitHub Issues](https://github.com/wandb/skills/issues).
+
 1. Create `skills/<your-skill>/SKILL.md` with frontmatter and instructions
 2. Open a PR. CI validates the public skill package shape.
 3. A maintainer can trigger Skill Bench for larger changes. Live benchmark
